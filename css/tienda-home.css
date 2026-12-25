@@ -1,0 +1,91 @@
+/* FREECOLORS — portada con catálogo y contacto integrados */
+.header-catalogo {
+  scroll-margin-top: 72px;
+  padding: 2rem 5% 1.5rem;
+}
+.header-catalogo h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); }
+.barra-categorias { scroll-margin-top: 72px; }
+#contacto { scroll-margin-top: 78px; }
+
+.contacto-cierre {
+  padding: clamp(3rem, 7vw, 5.5rem) 5% clamp(2.5rem, 6vw, 4.5rem);
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(0, 68, 255, 0.16), transparent 50%),
+    linear-gradient(145deg, #090d27 0%, #0c1236 100%);
+  border-top: 1px solid rgba(153, 0, 238, 0.22);
+}
+.contacto-heading { max-width: 620px; margin-bottom: 1.6rem; }
+.contacto-heading h2 {
+  margin: 0.45rem 0;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+.contacto-heading p { color: #aebbd5; font-size: 0.92rem; line-height: 1.6; }
+.contacto-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.contacto-card {
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.38rem;
+  padding: 1.15rem;
+  border: 1px solid rgba(183, 200, 255, 0.14);
+  border-radius: 1rem;
+  color: #dbe5fa;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.contacto-card-primary {
+  border-color: rgba(37, 211, 102, 0.35);
+  background: linear-gradient(145deg, rgba(37, 211, 102, 0.13), rgba(255, 255, 255, 0.045));
+}
+.contacto-card-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.3rem;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(106, 93, 255, 0.25);
+  font-size: 1.05rem;
+}
+.contacto-card-primary .contacto-card-icon { background: rgba(37, 211, 102, 0.3); }
+.contacto-card-label { color: #aabbe0; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.contacto-card strong { color: #fff; font-size: 0.98rem; }
+.contacto-card a { margin-top: 0.15rem; color: #bda0ff; font-size: 0.78rem; font-weight: 700; text-decoration: none; }
+.contacto-card a:hover { color: #fff; }
+.tienda-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  padding: 1.1rem 5% calc(1.1rem + var(--safe-bottom));
+  border-top: 1px solid rgba(183, 200, 255, 0.1);
+  color: #8fa8c8;
+  background: #07091d;
+  font-size: 0.74rem;
+}
+.tienda-footer-brand { display: inline-flex; align-items: center; }
+.tienda-footer-brand img { display: block; width: 118px; height: auto; }
+.tienda-footer-copy { opacity: 0.76; }
+
+@media (max-width: 767px) {
+  .header-catalogo { padding: 1.55rem 5% 1.15rem; }
+  .header-catalogo h1 { font-size: clamp(2rem, 9vw, 2.7rem); }
+  .header-catalogo p { font-size: 0.82rem; }
+  .contacto-cards { grid-template-columns: minmax(0, 1fr); }
+  .contacto-card { min-height: 0; }
+  .tienda-footer { justify-content: center; text-align: center; }
+  .tienda-footer-copy { width: 100%; }
+}

@@ -8,33 +8,57 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon.ico">
   <meta name="msapplication-TileColor" content="#07091d">
-  <title>Freecolors</title>
-  <meta name="description" content="Freecolors Pinturerías - Venta de pinturas y accesorios desde 2003. Envíos a domicilio en Buenos Aires.">
+  <title>Freecolors — Pinturería y catálogo</title>
+  <meta name="description" content="Encontrá pinturas, herramientas y accesorios Freecolors. Explorá el catálogo y armá tu pedido en línea.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- FIX: global.css agregado como fuente única de tokens de marca -->
   <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/catalogo.css">
   <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/tienda-home.css">
+  <style>
+    /* Carrito: solo FAB en mobile, solo nav en desktop */
+    @media (min-width: 768px) {
+      #btnCarritoNav { display: flex !important; }
+      .fab-carrito   { display: none !important; }
+    }
+    @media (max-width: 767px) {
+      #btnCarritoNav { display: none !important; }
+      .fab-carrito   { display: flex !important; }
+    }
+    /* Texto de tarjeta más compacto */
+    .variante-select { font-size: 0.78rem !important; }
+    .producto-tag    { font-size: 0.68rem !important; }
+  </style>
 </head>
+
 <body>
+<div class="pagina-wrapper">
+
+  <!-- ══ NAV ══════════════════════════════════════ -->
   <nav>
-    <a href="index.html" class="logo logo-img"><img src="freecolors-logo.png" alt="Freecolors Pinturerias" class="logo-imagen"></a>
+    <a href="#inicio" class="logo logo-img"><img src="freecolors-logo.png" alt="Freecolors Pinturerias" class="logo-imagen"></a>
     <ul class="nav-links">
-      <li><a href="index.html" class="activo">Inicio</a></li>
-      <li><a href="catalogo.html">Catálogo</a></li>
-      <li><a href="chatbot.html">Logo</a></li>
-      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="#inicio" class="activo">Inicio</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="chatbot.html">Asesoramiento</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
     <div class="nav-acciones">
+      <button class="btn-carrito-nav" onclick="toggleCarrito()" style="display:none" id="btnCarritoNav">
+        🛒 <span class="badge-carrito" id="badgeCarritoNav">0</span>
+      </button>
       <button class="btn-menu-mobile" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
     </div>
   </nav>
 
   <div class="menu-mobile" id="menuMobile">
-    <a href="index.html"    onclick="cerrarMenu()">🏠 Inicio</a>
-    <a href="catalogo.html" onclick="cerrarMenu()">📖 Catálogo</a>
-    <a href="chatbot.html"  onclick="cerrarMenu()">💬 Logo</a>
-    <a href="contacto.html" onclick="cerrarMenu()">📞 Contacto</a>
+    <a href="#inicio" onclick="cerrarMenu()">🏠 Inicio</a>
+    <a href="#catalogo" onclick="cerrarMenu()">📖 Catálogo</a>
+    <a href="chatbot.html">💬 Asesoramiento</a>
+    <a href="#contacto" onclick="cerrarMenu()">📞 Contacto</a>
   </div>
 
   <section class="hero" id="inicio">
@@ -47,9 +71,9 @@
       <img src="freecolors-logo.png" alt="Freecolors Pinturerias" class="hero-logo">
       <p>Pinturas de calidad para cada rincón de tu hogar.</p>
       <div class="hero-botones">
-        <a href="catalogo.html" class="btn-primario">Ver Catálogo</a>
-        <a href="chatbot.html"  class="btn-fantasma">💬 Logo →</a>
-        <a href="contacto.html" class="btn-fantasma">📞 Contacto →</a>
+        <a href="#catalogo" class="btn-primario">Ver Catálogo</a>
+        <a href="chatbot.html"  class="btn-fantasma">💬 Asesoramiento →</a>
+        <a href="#contacto" class="btn-fantasma">📞 Contacto →</a>
       </div>
     </div>
     <div class="hero-visual">
@@ -65,36 +89,274 @@
     </div>
   </section>
 
-  <div class="stats-bar">
-    <div class="stat"><span class="stat-numero">200K+</span><span class="stat-texto">Colores</span></div>
-    <div class="stat"><span class="stat-numero">150K+</span><span class="stat-texto">Clientes</span></div>
-    <div class="stat"><span class="stat-numero">20+</span><span class="stat-texto">Años</span></div>
+  <!-- ══ HEADER ═══════════════════════════════════ -->
+  <header class="header-catalogo" id="catalogo">
+    <span class="header-badge">🎨 Elegí lo que necesitás</span>
+    <h1>CATÁLOGO<br><em>FREECOLORS</em></h1>
+    <p id="headerSubtitulo">Explorá nuestro catálogo completo.</p>
+  </header>
+
+  <!-- ══ CHIPS DE CATEGORÍA (se llena con JS) ═════ -->
+  <div class="barra-categorias" id="barraCategorias">
+    <div class="categorias-lista"></div>
   </div>
 
-  <section class="beneficios">
-    <div class="etiqueta-seccion">Por qué elegirnos</div>
-    <div class="titulo-seccion">NUESTROS SERVICIOS</div>
-    <div class="beneficios-scroll">
-      <div class="beneficio-tarjeta"><div class="beneficio-icono">🚚</div><h3>Envío a Domicilio</h3><p>El horario de envío se arregla por WhatsApp.</p></div>
-      <div class="beneficio-tarjeta"><div class="beneficio-icono">🎨</div><h3>Asesoramiento gratis</h3><p>Nuestros expertos te ayudan por WhatsApp.</p></div>
-      <div class="beneficio-tarjeta"><div class="beneficio-icono">💳</div><h3>Múltiples pagos</h3><p>Transferencia, efectivo y tarjeta.</p></div>
-      <div class="beneficio-tarjeta"><div class="beneficio-icono">✅</div><h3>Garantía de calidad</h3><p>Si no quedás conforme, manejamos garantías de producto.</p></div>
+  <!-- ══ CHIPS DE FILTROS ACTIVOS (se llena con JS) ═ -->
+  <div class="barra-filtros-activos" id="barraFiltrosActivos"></div>
+
+  <!-- ══ LAYOUT PRINCIPAL ═════════════════════════ -->
+  <div class="layout-principal">
+
+    <!-- Sidebar de filtros (solo visible en desktop) -->
+    <aside class="sidebar" id="sidebarDesktop">
+      <div class="sidebar-titulo">
+        <h3>Filtros</h3>
+        <button class="sidebar-limpiar" onclick="limpiarTodosFiltros()">Limpiar todo</button>
+      </div>
+      <div id="sidebarCuerpo"></div>
+    </aside>
+
+    <main class="area-contenido">
+
+      <!-- Buscador + contador + ordenar -->
+      <div class="barra-herramientas">
+        <div class="buscador-caja">
+          <span>🔍</span>
+          <input
+            type="text"
+            class="buscador-input"
+            id="inputBusqueda"
+            placeholder="Buscar productos, marcas..."
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            oninput="onBusquedaInput()"
+            onkeydown="if(event.key === 'Enter' || event.keyCode === 13){ event.preventDefault(); onBusquedaInput(); }"
+          >
+          <button class="btn-limpiar-busqueda" id="btnLimpiarBusqueda" onclick="limpiarBusqueda()">✕</button>
+
+        </div>
+        <div class="herramientas-fila">
+          <span class="contador-resultados" id="contadorResultados"></span>
+          <select class="select-orden" id="selectOrden" onchange="onOrdenChange()">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Precio ↑</option>
+            <option value="precio-desc">Precio ↓</option>
+            <option value="nombre-az">Nombre A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Error de carga -->
+      <div class="estado-error" id="estadoError">
+        <h3>Aviso: No se pudo cargar el catálogo</h3>
+        <p id="errorMensaje">Revisá tu conexión e intentá de nuevo.</p>
+        <button class="btn-reintentar" onclick="location.reload()">Reintentar</button>
+      </div>
+
+      <!-- Spinner inicial -->
+      <div id="estadoCargaGrilla" class="estado-carga">
+        <div class="spinner"></div>
+        <p>Cargando productos desde el sistema...</p>
+      </div>
+
+      <!-- Grilla de tarjetas (se llena con JS) -->
+      <div class="grilla-productos" id="grillaProductos" style="display:none"></div>
+
+      <!-- Sin resultados -->
+      <div class="estado-vacio" id="estadoVacio">
+        <div class="icono">🔍</div>
+        <h3>Sin resultados</h3>
+        <p>No encontramos productos con esos filtros.<br>Probá con otros términos o limpiá los filtros.</p>
+        <button class="btn-limpiar-vacio" onclick="limpiarTodosFiltros()">Limpiar filtros</button>
+      </div>
+
+      <!-- Paginación -->
+      <div class="paginacion">
+        <button class="btn-cargar-mas oculto" id="btnCargarMas" onclick="cargarMas()">Ver más productos</button>
+      </div>
+
+    </main>
+  </div><!-- /layout-principal -->
+
+  <!-- ══ CONTACTO ═══════════════════════════════════ -->
+  <section class="contacto-cierre" id="contacto" aria-labelledby="contactoTitle">
+    <div class="contacto-heading">
+      <span class="contacto-eyebrow">Estamos para ayudarte</span>
+      <h2 id="contactoTitle">¿Seguimos tu proyecto?</h2>
+      <p>Consultanos por un producto o vení a conocernos. Te esperamos en el local.</p>
+    </div>
+    <div class="contacto-cards">
+      <a class="contacto-card contacto-card-primary" href="https://wa.me/5491131332405" target="_blank" rel="noopener">
+        <span class="contacto-card-icon" aria-hidden="true">↗</span>
+        <span class="contacto-card-label">WhatsApp</span>
+        <strong>Escribinos</strong>
+        <span>54 9 11 3133-2405</span>
+      </a>
+      <div class="contacto-card">
+        <span class="contacto-card-icon" aria-hidden="true">⌖</span>
+        <span class="contacto-card-label">Encontranos</span>
+        <strong>Av. Rivadavia 22606</strong>
+        <span>Ituzaingó, Buenos Aires</span>
+        <a href="https://www.google.com/maps/place/Pinturerias+Freecolors/@-34.6633302,-58.6810259,17z" target="_blank" rel="noopener">Abrir mapa →</a>
+      </div>
+      <div class="contacto-card">
+        <span class="contacto-card-icon" aria-hidden="true">◷</span>
+        <span class="contacto-card-label">Horarios</span>
+        <strong>Te esperamos</strong>
+        <span>Lun–Vie 8:30–13 y 15–18:30</span>
+        <span>Sáb 8:30–13</span>
+      </div>
     </div>
   </section>
 
-  <footer id="contacto">
-    <a href="index.html" class="footer-logo logo-img"><img src="freecolors-logo.png" alt="Freecolors Pinturerías" class="logo-imagen logo-footer"></a>
-    <p class="footer-desc">Pinturas de calidad accesible para cada hogar argentino. Más de 20 años coloreando hogares.</p>
-    <div class="footer-links">
-      <a href="catalogo.html">📖 Ver catálogo completo</a>
-      <a href="https://wa.me/5491131332405" target="_blank" rel="noopener">📱 WhatsApp</a>
-      <a href="mailto:freecentral@hotmail.com" target="_blank" rel="noopener">📧 freecentral@hotmail.com</a>
-      <a href="https://www.google.com/maps/place/Pinturerias+Freecolors/@-34.6633302,-58.6810259,17z" target="_blank" rel="noopener">📍 Av. Rivadavia 22606, Buenos Aires</a>
-      <span class="footer-link-hora">🕐 Lun-Vie 8:30-13:00 y 15:00-18:30 | Sáb 8:30-13:00</span><!-- FIX 4: <a> sin href reemplazado por <span> -->
-    </div>
-    <div class="footer-copy">© 2026 Freecolors · Hecho en Argentina</div>
+  <footer class="tienda-footer">
+    <a href="#inicio" class="tienda-footer-brand"><img src="freecolors-logo.png" alt="Freecolors Pinturerías"></a>
+    <span>Calidad y confianza en cada gota desde 2003.</span>
+    <span class="tienda-footer-copy">© 2026 Freecolors · Buenos Aires, Argentina</span>
   </footer>
 
-  <script src="js/menu.js"></script>
+</div><!-- /pagina-wrapper -->
+
+
+<!-- ══ ELEMENTOS FUERA DEL WRAPPER ══════════════════
+     (No heredan overflow:hidden del wrapper)
+════════════════════════════════════════════════════ -->
+
+<!-- Botón FAB de filtros (mobile) -->
+<button class="fab-filtros" id="fabFiltros" onclick="abrirDrawerFiltros()">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M2 4h12M4.5 8h7M7 12h2"/>
+  </svg>
+  Filtros
+  <span class="fab-badge" id="fabBadge">0</span>
+</button>
+
+<button class="fab-carrito" id="fabCarrito" onclick="toggleCarrito()">
+  🛒 Carro
+  <span class="fab-carrito-badge" id="fabCarritoBadge">0</span>
+</button>
+
+<!-- Drawer de filtros (mobile) -->
+<div class="filtros-overlay" id="filtrosOverlay" onclick="cerrarDrawerFiltros()"></div>
+<div class="filtros-drawer" id="filtrosDrawer">
+  <div class="drawer-manija"></div>
+  <div class="drawer-header">
+    <h3>Filtros</h3>
+    <button class="btn-cerrar-drawer" onclick="cerrarDrawerFiltros()">✕</button>
+  </div>
+  <div class="drawer-cuerpo" id="drawerCuerpo"></div>
+  <div class="drawer-footer">
+    <button class="btn-drawer-limpiar" onclick="limpiarTodosFiltros()">Limpiar</button>
+    <button class="btn-drawer-ver" id="btnDrawerVer" onclick="cerrarDrawerFiltros()">Ver productos</button>
+  </div>
+</div>
+
+<!-- Sidebar del carrito -->
+<div class="carrito-overlay" id="carritoOverlay" onclick="toggleCarrito()"></div>
+<div class="carrito-sidebar" id="carritoSidebar">
+  <div class="carrito-header">
+    <h3>🛒 Mi Carro</h3>
+    <button class="btn-cerrar-carrito" onclick="toggleCarrito()">✕</button>
+  </div>
+  <div class="carrito-items" id="carritoItems"></div>
+  <div class="carrito-footer-section">
+    <div class="carrito-total">
+      <span>Total</span>
+      <span class="total-monto" id="totalMonto">$0</span>
+    </div>
+    <button class="enlace-finalizar" onclick="abrirCheckout()">Finalizar compra →</button>
+  </div>
+</div>
+
+<!-- Modal de checkout -->
+<div class="modal-overlay" id="modalCheckout">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h2>Finalizar Compra</h2>
+      <button class="modal-cerrar" onclick="cerrarCheckout()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-cuerpo">
+
+      <div class="resumen-pedido">
+        <div class="resumen-label">📦 Tu pedido</div>
+        <div id="resumenItems"></div>
+        <div class="resumen-total">
+          <span>Total</span>
+          <span class="resumen-monto" id="resumenTotal">$0</span>
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="nombreCliente">Nombre y apellido *</label>
+        <input class="campo-input" type="text" id="nombreCliente" placeholder="Ej: María García" autocomplete="name">
+        <p class="campo-error" id="errorNombre">Ingresá tu nombre completo.</p>
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="telCliente">Teléfono / WhatsApp *</label>
+        <input class="campo-input" type="tel" id="telCliente" placeholder="Ej: 11 1234-5678" autocomplete="tel">
+        <p class="campo-error" id="errorTel">Ingresá tu número de teléfono.</p>
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label">Método de pago *</label>
+        <div class="opciones-grupo">
+          <div class="opcion"><input type="radio" name="pago" id="pagoTransferencia" value="Transferencia" onchange="alCambiarPago()"><label for="pagoTransferencia">🏦 Transferencia</label></div>
+          <div class="opcion"><input type="radio" name="pago" id="pagoEfectivo"      value="Efectivo"     onchange="alCambiarPago()"><label for="pagoEfectivo">💵 Efectivo</label></div>
+          <div class="opcion"><input type="radio" name="pago" id="pagoTarjeta"       value="Tarjeta"      onchange="alCambiarPago()"><label for="pagoTarjeta">💳 Tarjeta</label></div>
+        </div>
+        <p class="campo-error" id="errorPago">Seleccioná un método de pago.</p>
+        <div class="nota-transferencia" id="notaTransferencia">
+          💡 <strong>Transferencia:</strong> Al confirmar te enviamos el alias y CBU por WhatsApp. Tu pedido se reserva una vez recibido el pago.
+        </div>
+        <div class="nota-transferencia" id="notaTarjeta">
+          💳 <strong>Tarjeta:</strong> No trabajamos con cuotas.
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label">Forma de entrega *</label>
+        <div class="opciones-grupo">
+          <div class="opcion"><input type="radio" name="entrega" id="entregaRetiro" value="Retiro en local"    onchange="alCambiarEntrega()"><label for="entregaRetiro">🏪 Retiro en local</label></div>
+          <div class="opcion"><input type="radio" name="entrega" id="entregaEnvio"  value="Envío a domicilio" onchange="alCambiarEntrega()"><label for="entregaEnvio">🚚 Envío a domicilio</label></div>
+        </div>
+        <p class="campo-error" id="errorEntrega">Seleccioná una forma de entrega.</p>
+        <div class="campos-direccion" id="camposDireccion">
+          <div class="campo-grupo">
+            <label class="campo-label" for="direccionCliente">Dirección completa *</label>
+            <input class="campo-input" type="text" id="direccionCliente" placeholder="Ej: Av. Corrientes 1234, Piso 3B" autocomplete="street-address">
+            <p class="campo-error" id="errorDireccion">Ingresá tu dirección.</p>
+          </div>
+          <div class="campo-grupo" style="margin-bottom:0">
+            <label class="campo-label" for="localidadCliente">Localidad / Zona *</label>
+            <input class="campo-input" type="text" id="localidadCliente" placeholder="Ej: Palermo, Buenos Aires" autocomplete="address-level2">
+            <p class="campo-error" id="errorLocalidad">Ingresá tu localidad.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.75rem;margin-top:1.25rem;flex-wrap:wrap;">
+        <button class="btn-whatsapp" style="margin-top:0;flex:1;" onclick="enviarPorWhatsApp()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Confirmar pedido por WhatsApp
+        </button>
+        <button class="btn-whatsapp" style="margin-top:0;flex:1;background:var(--color-primario);" onclick="copiarPedido()">📋 Copiar Carro</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast de notificaciones -->
+<div class="toast" id="toast"></div>
+
+
+
+<script src="js/menu.js"></script>                   <!-- FIX 2: menu.js incluido para unificar toggleMenu/cerrarMenu -->
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

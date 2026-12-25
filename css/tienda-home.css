@@ -103,6 +103,9 @@
 .tienda-footer-copy { opacity: 0.76; }
 
 @media (max-width: 767px) {
+  .hero { padding-bottom: calc(3.5rem + var(--safe-bottom)); }
+  .hero::after { height: 250px; }
+  .header-catalogo::before { height: 250px; }
   .header-catalogo { padding: 1.55rem 5% 1.15rem; }
   .header-catalogo h1 { font-size: clamp(2rem, 9vw, 2.7rem); }
   .header-catalogo p { font-size: 0.82rem; }

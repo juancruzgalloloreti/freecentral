@@ -307,20 +307,31 @@ function ocultarError(idErr, idInput) { document.getElementById(idErr).classList
 export function abrirCheckout(mostrarToast) {
   if (carrito.length === 0) { mostrarToast('⚠️ Tu carrito está vacío'); return; }
 
+  const detalle = carrito.map(item => {
+    const variante = item.variante && item.variante !== 'Único' ? ` (${item.variante})` : '';
+    const precio = item.precio < 10
+      ? 'A consultar'
+      : `$${formatearPrecio(item.precio * item.cantidad)}`;
+    return `• ${item.nombre}${variante} x${item.cantidad} — ${precio}`;
+  }).join('\n');
+  const total = calcularTotalCarrito();
+  const totalTexto = total > 0 ? `$${formatearPrecio(total)}` : 'A consultar';
+  const mensaje = `Hola, quiero hacer este pedido:\n\n${detalle}\n\nTotal: ${totalTexto}`;
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+  const ventana = window.open(url, '_blank');
+
+  if (!ventana) {
+    window.location.href = url;
+    return;
+  }
+
   document.getElementById('carritoSidebar').classList.remove('abierto');
   document.getElementById('carritoOverlay').classList.remove('abierto');
-
-  document.getElementById('resumenItems').innerHTML = carrito.map(i =>
-    `<div class="resumen-item">
-      <span>${i.nombre}${(i.variante && i.variante !== 'Único') ? ' — ' + i.variante : ''} x${i.cantidad}</span>
-      <span>${i.precio < 10 ? 'Consultar' : '$' + formatearPrecio(i.precio * i.cantidad)}</span>
-    </div>`
-  ).join('');
-  const totalCk = calcularTotalCarrito();
-  document.getElementById('resumenTotal').textContent = totalCk < 10 ? 'A consultar' : '$' + formatearPrecio(totalCk);
-
-  document.getElementById('modalCheckout').classList.add('abierto');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow = '';
+  carrito = [];
+  guardarCarrito();
+  actualizarUICarrito();
+  mostrarToast('Pedido listo en WhatsApp');
 }
 
 export function cerrarCheckout() {

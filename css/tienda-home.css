@@ -105,6 +105,20 @@
 @media (max-width: 767px) {
   .hero { padding-bottom: calc(3.5rem + var(--safe-bottom)); }
   .hero::after { height: 250px; }
+  .hero-visual {
+    height: 220px;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  .color-fan { width: 100%; max-width: 340px; }
+  .fan-card { width: 50px; height: 150px; }
+  .fan-card:nth-child(1) { transform: rotate(-30deg) translateX(-88px); }
+  .fan-card:nth-child(2) { transform: rotate(-20deg) translateX(-60px); }
+  .fan-card:nth-child(3) { transform: rotate(-10deg) translateX(-30px); }
+  .fan-card:nth-child(4) { transform: rotate(0deg); }
+  .fan-card:nth-child(5) { transform: rotate(10deg) translateX(30px); }
+  .fan-card:nth-child(6) { transform: rotate(20deg) translateX(60px); }
+  .fan-card:nth-child(7) { transform: rotate(30deg) translateX(88px); }
   .header-catalogo::before { height: 250px; }
   .header-catalogo { padding: 1.55rem 5% 1.15rem; }
   .header-catalogo h1 { font-size: clamp(2rem, 9vw, 2.7rem); }

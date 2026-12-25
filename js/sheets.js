@@ -26,7 +26,7 @@ async function fetchTodosLosProductos() {
   while (true) {
     const url =
       `${SUPABASE_URL}/rest/v1/products` +
-      `?select=id,code,name,basePrice,imageUrl,stock,brands(name),categories(name)` +
+      `?select=id,code,name,basePrice,taxRate,imageUrl,stock,brands(name),categories(name)` +
       `&isActive=eq.true` +
       `&order=name.asc` +
       `&limit=${PAGE}&offset=${desde}`;
@@ -75,7 +75,8 @@ export async function cargarDesdeSheets() {
         nombre:       f.name.trim().toUpperCase(),
         codigo:       f.code             || '',
         marcaSheet:   f.brands?.name      || '',
-        precio:       Math.round(Number(f.basePrice) * 0.60 * 100) / 100 || 0,
+        // La tienda muestra el 60% del precio con IVA. basePrice se guarda sin IVA.
+        precio:       Math.round(Number(f.basePrice) * (1 + Number(f.taxRate || 0) / 100) * 0.60 * 100) / 100 || 0,
         precio2:      Number(f.basePrice) || 0,
         stock:        Number(f.stock)     || 0,
         imagenes_url: (f.imageUrl && f.imageUrl !== 'NO_IMAGEN')

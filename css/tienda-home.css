@@ -1,4 +1,9 @@
 /* FREECOLORS — portada con catálogo y contacto integrados */
+.hero {
+  min-height: 72vh;
+  min-height: clamp(560px, 72svh, 680px);
+}
+
 .header-catalogo {
   scroll-margin-top: 72px;
   padding: 2rem 5% 1.5rem;
